@@ -1,0 +1,31 @@
+const mongoose = require("mongoose");
+
+const adminSchema = new mongoose.Schema(
+  {
+    username: {
+      type: String,
+      required: [true, "Admin username is required"],
+      trim: true,
+      minlength: 2,
+    },
+    email: {
+      type: String,
+      required: [true, "Admin email is required"],
+      unique: true,
+      lowercase: true,
+      trim: true,
+    },
+    password: {
+      type: String,
+      required: [true, "Password is required"],
+      minlength: 6,
+    },
+    role: {
+      type: String,
+      default: "admin",
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Admin", adminSchema);

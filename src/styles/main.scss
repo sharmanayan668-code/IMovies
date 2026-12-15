@@ -1,0 +1,325 @@
+$bg-main: #1F2940;
+$bg-card: #081633;
+$bg-elevated: #112248;
+$primary-accent: #FF1744;
+$primary-hover: #e0133b;
+$text-light: #FFFFFF;
+$text-muted: #9fb0d1;
+$border-subtle: rgba(255, 255, 255, 0.1);
+
+:root {
+  --bg-main: #{$bg-main};
+  --bg-card: #{$bg-card};
+  --primary-accent: #{$primary-accent};
+  --text-light: #{$text-light};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: $bg-main;
+  color: $text-light;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top right, rgba(255, 23, 68, 0.08), transparent 40%),
+    $bg-main;
+}
+
+.main-content {
+  flex: 1;
+}
+
+/* Navbar */
+.imovies-navbar {
+  background-color: rgba(8, 22, 51, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-subtle;
+  padding: 0.75rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+
+  .brand-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $text-light;
+
+    span {
+      color: $primary-accent;
+    }
+  }
+
+  .nav-link {
+    color: $text-muted !important;
+    font-weight: 500;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+
+    &:hover,
+    &.active {
+      color: $text-light !important;
+      background-color: rgba(255, 23, 68, 0.14);
+    }
+  }
+}
+
+/* Buttons */
+.btn-imovies {
+  background-color: $primary-accent;
+  color: $text-light;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.6rem 1.35rem;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover,
+  &:focus {
+    background-color: $primary-hover;
+    color: $text-light;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(255, 23, 68, 0.35);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-imovies-outline {
+  background-color: transparent;
+  color: $text-light;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 0.6rem 1.35rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: $primary-accent;
+    color: $primary-accent;
+    background-color: rgba(255, 23, 68, 0.08);
+  }
+}
+
+/* Cards & Surfaces */
+.imovies-card {
+  background-color: $bg-card;
+  border: 1px solid $border-subtle;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.movie-card {
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 23, 68, 0.55);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .poster-wrap {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background-color: #050f24;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+
+    .cert-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(8, 22, 51, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: $text-light;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(8, 22, 51, 0.85);
+      color: $text-light;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, color 0.2s ease;
+
+      &.active {
+        color: $primary-accent;
+      }
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+.genre-pill {
+  background-color: rgba(255, 23, 68, 0.14);
+  color: #ff8aa1;
+  border: 1px solid rgba(255, 23, 68, 0.28);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Forms */
+.imovies-input,
+.form-control.imovies-input,
+.form-select.imovies-input {
+  background-color: rgba(31, 41, 64, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: $text-light;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+
+  &::placeholder {
+    color: rgba(159, 176, 209, 0.65);
+  }
+
+  &:focus {
+    background-color: rgba(31, 41, 64, 0.95);
+    border-color: $primary-accent;
+    color: $text-light;
+    box-shadow: 0 0 0 0.2rem rgba(255, 23, 68, 0.2);
+  }
+
+  option {
+    background-color: $bg-card;
+    color: $text-light;
+  }
+}
+
+/* Hero Landing */
+.landing-hero {
+  min-height: calc(100vh - 130px);
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+
+  .hero-highlight {
+    color: $primary-accent;
+  }
+}
+
+/* Seat Selection Grid */
+.cinema-screen {
+  background: linear-gradient(180deg, rgba(255, 23, 68, 0.45), transparent);
+  height: 14px;
+  max-width: 520px;
+  margin: 0 auto 0.5rem;
+  border-top: 3px solid $primary-accent;
+  border-radius: 50% 50% 0 0;
+}
+
+.seat-tier-section {
+  background-color: rgba(31, 41, 64, 0.45);
+  border: 1px solid $border-subtle;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 0.5rem;
+}
+
+.seat-btn {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: $bg-elevated;
+  color: $text-light;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+
+  &:hover:not(:disabled) {
+    border-color: $primary-accent;
+    transform: translateY(-2px);
+  }
+
+  &.selected {
+    background-color: $primary-accent;
+    border-color: $primary-accent;
+    color: $text-light;
+    box-shadow: 0 0 12px rgba(255, 23, 68, 0.45);
+  }
+
+  &.booked {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: transparent;
+    color: rgba(255, 255, 255, 0.28);
+    cursor: not-allowed;
+  }
+}
+
+/* Footer */
+.imovies-footer {
+  background-color: $bg-card;
+  border-top: 1px solid $border-subtle;
+  color: $text-muted;
+}
+
+.text-muted-light {
+  color: $text-muted !important;
+}
+
+.table-dark-imovies {
+  --bs-table-bg: #{$bg-card};
+  --bs-table-striped-bg: rgba(31, 41, 64, 0.45);
+  --bs-table-hover-bg: rgba(255, 23, 68, 0.08);
+  --bs-table-color: #{$text-light};
+  --bs-table-border-color: #{$border-subtle};
+}
