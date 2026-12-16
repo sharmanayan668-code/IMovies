@@ -22,42 +22,43 @@ IMovies is a production-ready MERN (MongoDB, Express.js, React.js, Node.js) Movi
 
 ```text
 IMovies/
-├── index.html
-├── package.json
-├── vite.config.js
-├── vercel.json
-├── src/
-│   ├── components/
-│   │   ├── Footer.jsx
-│   │   ├── Header.jsx
-│   │   ├── Loader.jsx
-│   │   ├── MovieCard.jsx
-│   │   ├── ProtectedRoutes.jsx
-│   │   └── SeatLayout.jsx
-│   ├── hooks/
-│   │   └── useAuth.jsx
-│   ├── pages/
-│   │   ├── AddMovie.jsx
-│   │   ├── AddShow.jsx
-│   │   ├── AddTheatre.jsx
-│   │   ├── Admin.jsx
-│   │   ├── AdminBookings.jsx
-│   │   ├── Bookings.jsx
-│   │   ├── Favorites.jsx
-│   │   ├── Home.jsx
-│   │   ├── Landing.jsx
-│   │   ├── Login.jsx
-│   │   ├── MovieDetails.jsx
-│   │   ├── MovieShows.jsx
-│   │   ├── Profile.jsx
-│   │   ├── Register.jsx
-│   │   └── SeatSelection.jsx
-│   ├── services/
-│   │   └── api.js
-│   ├── styles/
-│   │   └── main.scss
-│   ├── App.jsx
-│   └── main.jsx
+├── client/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── vercel.json
+│   └── src/
+│       ├── components/
+│       │   ├── Footer.jsx
+│       │   ├── Header.jsx
+│       │   ├── Loader.jsx
+│       │   ├── MovieCard.jsx
+│       │   ├── ProtectedRoutes.jsx
+│       │   └── SeatLayout.jsx
+│       ├── hooks/
+│       │   └── useAuth.jsx
+│       ├── pages/
+│       │   ├── AddMovie.jsx
+│       │   ├── AddShow.jsx
+│       │   ├── AddTheatre.jsx
+│       │   ├── Admin.jsx
+│       │   ├── AdminBookings.jsx
+│       │   ├── Bookings.jsx
+│       │   ├── Favorites.jsx
+│       │   ├── Home.jsx
+│       │   ├── Landing.jsx
+│       │   ├── Login.jsx
+│       │   ├── MovieDetails.jsx
+│       │   ├── MovieShows.jsx
+│       │   ├── Profile.jsx
+│       │   ├── Register.jsx
+│       │   └── SeatSelection.jsx
+│       ├── services/
+│       │   └── api.js
+│       ├── styles/
+│       │   └── main.scss
+│       ├── App.jsx
+│       └── main.jsx
 └── server/
     ├── config/db.js
     ├── controllers/
@@ -70,7 +71,7 @@ IMovies/
 
 ## Local Setup
 
-### 1. Backend Setup
+### 1. Backend Setup (`server/`)
 ```bash
 cd server
 npm install
@@ -96,9 +97,9 @@ Start the backend server:
 npm run dev
 ```
 
-### 2. Frontend Setup
-From the `IMovies` root folder:
+### 2. Frontend Setup (`client/`)
 ```bash
+cd client
 npm install
 npm run dev
 ```
@@ -125,7 +126,7 @@ The frontend runs on `http://localhost:5173` and proxies `/api` requests to `htt
 5. Add Environment Variables: `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL` (your Vercel frontend URL).
 
 ### Frontend (Vercel)
-1. Import the repository in Vercel (Root Directory: `.`).
+1. Import the repository in Vercel and set **Root Directory** to `client`.
 2. Framework Preset: **Vite**.
 3. Add Environment Variable: `VITE_API_URL=https://your-render-backend.onrender.com`.
-4. Deploy (`vercel.json` handles SPA client routing).
+4. Deploy (`client/vercel.json` handles SPA client routing).
